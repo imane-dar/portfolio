@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+.hero {
+  padding: 5rem 0 4rem;
+
+  // Statut avec point clignotant + texte machine à écrire
+  &__statut { display: flex; align-items: center; gap: .6rem; margin-bottom: 2rem; }
+  &__point { width: 8px; height: 8px; border-radius: 50%; background: $bordeaux; animation: clignote 3.5s ease-in-out infinite; }
+  
+  &__accroche { margin-top: 2rem; display: flex; justify-content: space-between; align-items: flex-end; }
+}
+@keyframes clignote { 50% { opacity: .2; } }
+@keyframes ecrire { to { width: 38ch; } }          // 32 = nombre de caractères du texte
+@keyframes curseur { 50% { border-color: transparent; } }
+
+// Bande de mots qui défile
+.bande { background: $bordeaux; color: $creme; overflow: hidden; transform: rotate(-1.2deg); margin: 2rem 0; }
+.bande__piste { display: flex; gap: 2rem; width: max-content; padding: .8rem 0; animation: defile 25s linear infinite; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+.bandeau-contact {
+  position: relative; overflow: hidden;              // coupe les ronds qui dépassent
+  background: $bleu-poudre; text-align: center; padding: 5rem 0;
+  .bouton { margin-top: 2rem; }
+
+  // les deux ronds
+  &::before, &::after {
+    content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+    border: 2px solid rgba($bordeaux, .26);          // épaisseur et opacité du trait
+  }
+  &::before { width: clamp(180px, 30vw, 340px); aspect-ratio: 1; top: -35%; left: -6%; }
+  &::after  { width: clamp(220px, 36vw, 440px); aspect-ratio: 1; bottom: -45%; right: -8%; }
+
+  // le texte passe au-dessus des ronds
+  .conteneur { position: relative; z-index: 1; }
+}
