@@ -1,0 +1,8 @@
+@use 'variables' as *;
+
+.pied { background: $chocolat; color: $creme; padding: 3rem 0 1.5rem;
+  &__haut { display: flex; justify-content: space-between; align-items: center; }
+  &__logo { font-family: $police-titre; font-size: 3rem; font-weight: 800; }
+  &__liens { display: flex; gap: 1.5rem; }
+  &__copy { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba($creme, .15); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+}

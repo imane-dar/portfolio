@@ -1,0 +1,10 @@
+// Point d'entrée : compile ce fichier vers css/style.css
+@use 'variables' as *;
+@use 'base';
+@use 'boutons';
+@use 'entete';
+@use 'accueil';
+@use 'projets';
+@use 'galerie';
+@use 'contact';
+@use 'pied';

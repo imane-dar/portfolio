@@ -1,0 +1,8 @@
+@use 'variables' as *;
+
+.carte-contact {
+  margin: 4rem 0; padding: 2.5rem; background: $bordeaux; color: $creme;
+  border-radius: $rayon; transform: rotate(2deg);
+  &__ligne { display: flex; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px dashed rgba($creme, .3); font-size: .9rem; }
+  .bouton { margin-top: 2rem; border-color: $creme; color: $creme; &:hover { background: $creme; color: $bordeaux; } }
+}
