@@ -7,7 +7,14 @@
   &__statut { display: flex; align-items: center; gap: .6rem; margin-bottom: 2rem; }
   &__point { width: 8px; height: 8px; border-radius: 50%; background: $bordeaux; animation: clignote 3.5s ease-in-out infinite; }
   
-  &__accroche { margin-top: 2rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  &__accroche { margin-top: 3rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+&__texte { max-width: 560px; }                       // largeur du texte : change cette valeur
+&__phrase { font-size: 1.25rem; font-weight: 500; }  // la phrase d'accroche, plus présente
+&__description {
+  margin-top: 1.2rem; padding-top: 1.2rem;
+  border-top: 1px solid rgba($bordeaux, .25);        // petit trait de séparation
+  font-size: .95rem; opacity: .8;                    // plus discret : c'est le détail
+}
 }
 @keyframes clignote { 50% { opacity: .2; } }
 @keyframes ecrire { to { width: 38ch; } }          // 32 = nombre de caractères du texte
