@@ -22,24 +22,24 @@
   100% { opacity: 0;  transform: translate(-50%, -50%) scale(10); }
 }
 
-// Bouton à chevrons animés (hero)
-.bouton-fleches {
-  display: inline-block;
-  color: $bordeaux;
+// Bouton « goutte » : forme organique, se déforme au survol
+.bouton-blob {
+  display: grid; place-items: center; text-align: center;
+  width: 150px; aspect-ratio: 1; padding: 1rem;
+  background: $bleu-poudre; color: $chocolat;
+  font-family: $police-titre; font-weight: 700; font-size: .95rem; line-height: 1.2;
 
-  svg {
-    width: clamp(110px, 14vw, 170px);   // taille : change ces valeurs
-    overflow: visible;
-    transition: transform .4s ease;
-  }
-  path {
-    fill: none; stroke: currentColor; stroke-width: 4.5;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  path:nth-child(1) { opacity: .3; }
-  path:nth-child(2) { opacity: .6; }
-  path:nth-child(3) { opacity: 1; }
+  // la forme : 4 valeurs avant le « / » pour la largeur, 4 après pour la hauteur
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  transition: border-radius .9s ease, transform .5s ease, background .4s, color .4s;
 
-  // Au survol : les chevrons avancent et l'animation accélère
-  &:hover svg { transform: translateX(10px); }
+  &:hover {
+    border-radius: 44% 56% 42% 58% / 58% 44% 56% 42%;   // la goutte change de forme
+    transform: rotate(-4deg) scale(1.06);
+    background: $bordeaux; color: $creme;
+  }
+}
+@media (max-width: 700px) {
+  .hero__accroche { flex-direction: column; align-items: flex-start; }
+  .bouton-blob { width: 130px; }
 }
