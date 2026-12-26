@@ -716,7 +716,13 @@ li:nth-child(3) .parcours__point {
   max-width: none;
   gap: 4px;
 }
-
+.cadre-photo video { 
+  display: block; 
+  width: 100%; 
+  height: auto; 
+  aspect-ratio: 4 / 3; 
+  object-fit: cover;
+}
 .cadre-photo {
   position: relative;
   box-shadow: 0 10px 25px rgba(61, 17, 25, 0.15);
