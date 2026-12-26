@@ -116,7 +116,8 @@
   position: relative;
   box-shadow: 0 10px 25px rgba($chocolat, .15);
   transition: transform .4s;
-  &:hover { transform: translateY(-6px); }
+  &:hover { transform: translateY(-6px);
+  video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;}
 
   // la photo, avec un zoom fluide au survol
   a { display: block; overflow: hidden; }
